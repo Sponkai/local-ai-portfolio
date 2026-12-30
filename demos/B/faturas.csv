@@ -1,0 +1,6 @@
+﻿ficheiro,fornecedor,numero_fatura,data,nipc,base,iva,total,moeda
+fatura_01_atlantico_papelaria.png,"Atlântico Papelaria, Lda.",FT 2026/0042,2026-11-03,501234567,120.00,27.60,147.60,EUR
+fatura_02_douro_informatica.png,"Douro Informática, S.A.",2026-1187,2026-11-14,503456789,890.50,204.82,1095.32,EUR
+fatura_03_lisboa_energia_verde.png,"Lisboa Energia Verde, Lda.",EL-99231,2026-10-28,509111222,210.40,12.62,223.02,EUR
+fatura_04_sintra_limpeza.png,"Sintra Serviços de Limpeza, Unipessoal Lda.",2026/310,2026-12-01,515777333,460.00,105.80,565.80,EUR
+fatura_05_cafe_central.png,"Café Central do Porto, Lda.",FC 8812,2026-12-05,502888444,75.00,9.75,84.75,EUR

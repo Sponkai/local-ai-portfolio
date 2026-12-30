@@ -1,0 +1,14 @@
+# Keep the build context small and free of local junk.
+.git
+.gitignore
+.dockerignore
+**/__pycache__
+**/*.pyc
+.pytest_cache
+**/.tmp
+**/*.log
+.env
+.env.*
+config.json
+output
+docker-compose.yml

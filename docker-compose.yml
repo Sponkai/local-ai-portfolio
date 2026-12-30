@@ -1,0 +1,89 @@
+# Local AI Portfolio — all four demos in Docker, with a private local Ollama.
+#
+#   docker compose up -d          start Ollama and download the two models (first run: several GB)
+#   docker compose run --rm tools a --cli "Qual e o prazo maximo de pagamento a fornecedores?"
+#   docker compose run --rm tools b        extract the 5 invoices -> demos/B/faturas.csv
+#   docker compose run --rm tools c --json show the folder plan (add --aplicar to move the files)
+#   docker compose run --rm tools d        draw the 3 covers -> ./output/demo-d/
+#   docker compose run --rm gui a          optional Tkinter windows (needs WSLg / an X server)
+#
+# Nothing is published to the internet: Ollama has no "ports:" on purpose and
+# is only reachable from the other containers on this private Compose network.
+name: local-ai-portfolio
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama-models:/root/.ollama
+    # No "ports:" on purpose: the model server stays private to this project.
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+
+  # One-shot helper: makes sure both models used by the demos are present.
+  # The downloaded weights live in the "ollama-models" volume, so later runs
+  # only check that they are there.
+  pull-models:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - "ollama pull qwen3:8b && ollama pull gemma4:12b"
+    restart: "no"
+
+  # Command-line tools: `docker compose run --rm tools {a|b|c|d} [args...]`.
+  tools:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: local-ai-portfolio:latest
+    profiles: ["tools"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      COVER_OUT: /out
+    volumes:
+      # Demo B writes faturas.csv and .tmp/raw/ straight into your copy of demos/B.
+      - ./demos/B:/app/demos/B
+      # Demo C only ever works inside demos/C/teste (also when --aplicar is used).
+      - ./demos/C/teste:/app/demos/C/teste
+      # Demo D writes its three PNGs here instead of overwriting the shipped covers.
+      - ./output/demo-d:/out
+    command: ["help"]
+
+  # Optional windowed mode (Demos A and C). Works on Windows 11 with WSL2/WSLg,
+  # which shares the X11 socket below; on other PCs run the Tkinter demos
+  # natively with Python instead. Usage: docker compose run --rm gui a | gui c
+  gui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: local-ai-portfolio:latest
+    profiles: ["gui"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      DISPLAY: ${DISPLAY:-:0}
+      WAYLAND_DISPLAY: ${WAYLAND_DISPLAY:-wayland-0}
+      XDG_RUNTIME_DIR: /mnt/wslg/runtime-dir
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /mnt/wslg:/mnt/wslg
+      - ./demos/C/teste:/app/demos/C/teste
+    command: ["help"]
+
+volumes:
+  ollama-models:

@@ -1,0 +1,4 @@
+# Demos B and D use Pillow; demos A and C only need Python's standard library
+# (including Tkinter, which ships with the python.org Windows installer).
+# Ollama is a separate application, not a Python package: https://ollama.com
+pillow>=10.1

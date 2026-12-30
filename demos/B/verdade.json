@@ -1,0 +1,65 @@
+{
+  "cliente": {
+    "nome": "Escritório Atlântico, Lda.",
+    "nif": "509876543",
+    "nif_fmt": "509 876 543",
+    "morada": "Rua do Farol 24, 2.º Dto · 4050-000 Porto"
+  },
+  "faturas": [
+    {
+      "ficheiro": "fatura_01_atlantico_papelaria.png",
+      "fornecedor": "Atlântico Papelaria, Lda.",
+      "numero_fatura": "FT 2026/0042",
+      "data": "2026-11-03",
+      "nipc": "501234567",
+      "base": 120.0,
+      "iva": 27.6,
+      "total": 147.6,
+      "moeda": "EUR"
+    },
+    {
+      "ficheiro": "fatura_02_douro_informatica.png",
+      "fornecedor": "Douro Informática, S.A.",
+      "numero_fatura": "2026-1187",
+      "data": "2026-11-14",
+      "nipc": "503456789",
+      "base": 890.5,
+      "iva": 204.82,
+      "total": 1095.32,
+      "moeda": "EUR"
+    },
+    {
+      "ficheiro": "fatura_03_lisboa_energia_verde.png",
+      "fornecedor": "Lisboa Energia Verde, Lda.",
+      "numero_fatura": "EL-99231",
+      "data": "2026-10-28",
+      "nipc": "509111222",
+      "base": 210.4,
+      "iva": 12.62,
+      "total": 223.02,
+      "moeda": "EUR"
+    },
+    {
+      "ficheiro": "fatura_04_sintra_limpeza.png",
+      "fornecedor": "Sintra Serviços de Limpeza, Unipessoal Lda.",
+      "numero_fatura": "2026/310",
+      "data": "2026-12-01",
+      "nipc": "515777333",
+      "base": 460.0,
+      "iva": 105.8,
+      "total": 565.8,
+      "moeda": "EUR"
+    },
+    {
+      "ficheiro": "fatura_05_cafe_central.png",
+      "fornecedor": "Café Central do Porto, Lda.",
+      "numero_fatura": "FC 8812",
+      "data": "2026-12-05",
+      "nipc": "502888444",
+      "base": 75.0,
+      "iva": 9.75,
+      "total": 84.75,
+      "moeda": "EUR"
+    }
+  ]
+}
