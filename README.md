@@ -24,6 +24,13 @@ Tested on Windows 11 with Python 3.15 and Pillow 13.0. The interfaces and the de
 are in Portuguese (they were made for Portuguese offices); the code and its comments are in
 English.
 
+**Guided setup on Windows:** each demo folder (A, B and C) includes `INSTALL.bat` and its
+helper `install_app.py`. Double-click `INSTALL.bat` and follow the messages: it checks
+Python (and, for Demos A and B, Ollama), opens the official download page if something is
+missing, installs Pillow in a local `.venv` (Demo B only), downloads the model once (Demos A
+and B; Ollama keeps it in its own models folder, `%USERPROFILE%\.ollama`) and starts the app.
+It needs no administrator rights, changes no Windows settings and asks for no passwords.
+
 ### Scope of these demos
 
 These are working portfolio demos on synthetic data, not a full client product. In short:
@@ -125,6 +132,8 @@ the manual excerpts go straight to the local server.
 
 **Run it**
 
+On Windows, double-click `demos/A/INSTALL.bat` for the guided setup. By hand:
+
 ```powershell
 # Windowed app
 python demos/A/assistente_privado.py
@@ -180,6 +189,9 @@ the app.
 
 **Run it**
 
+On Windows, double-click `demos/B/INSTALL.bat` for the guided setup (it installs Pillow in
+`demos/B/.venv` and starts the extractor). By hand:
+
 ```powershell
 python demos/B/gerar_faturas.py     # recreate the 5 fake invoices + verdade.json
 python demos/B/extrair_faturas.py   # read them with the local model, write faturas.csv
@@ -226,6 +238,9 @@ How a file is classified:
 
 **Run it**
 
+On Windows, double-click `demos/C/INSTALL.bat` for the guided setup (no model, no downloads).
+By hand:
+
 ```powershell
 # Windowed app (starts in dry-run mode)
 python demos/C/organizador.py
@@ -264,7 +279,7 @@ text stays crisp.
 <table>
 <tr>
 <td><img src="demos/D/cover1_private_ai.png" width="390" alt="Cover: PRIVATE AI FOR YOUR OFFICE"></td>
-<td><img src="demos/D/cover2_pdf_to_excel.png" width="390" alt="Cover: PDF INVOICES to CLEAN EXCEL"></td>
+<td><img src="demos/D/cover2_images_to_csv.png" width="390" alt="Cover: INVOICE IMAGES to CLEAN CSV"></td>
 </tr>
 <tr>
 <td><img src="demos/D/cover3_windows_tools.png" width="390" alt="Cover: PRIVATE WINDOWS TOOLS, with a screenshot of the Demo C app"></td>
@@ -274,8 +289,9 @@ text stays crisp.
 
 - `cover1_private_ai.png` — a glowing sci-fi reactor, the headline
   *PRIVATE AI FOR YOUR OFFICE*, and the promise that documents never leave the PC.
-- `cover2_pdf_to_excel.png` — a stylised paper invoice next to a CSV table, filled with the
-  synthetic data from Demo B.
+- `cover2_images_to_csv.png` — the headline *INVOICE IMAGES → CLEAN CSV*, a stylised invoice
+  image marked `IMG` next to a CSV table filled with the synthetic data from Demo B, and the
+  footer `CSV · UTF-8 · OPENS IN EXCEL`.
 - `cover3_windows_tools.png` — the real Demo C screenshot (with a re-drawn frame and glow)
   next to a short list of what these tools do.
 
@@ -304,10 +320,10 @@ message instead of a traceback.
 ```
 .
 ├── demos/
-│   ├── A/   assistente_privado.py, manual_escritorio.md, capturas/, README.md
-│   ├── B/   gerar_faturas.py, extrair_faturas.py, faturas/, faturas.csv, verdade.json, capturas/, README.md
-│   ├── C/   organizador.py, teste/, capturas/, README.md
-│   └── D/   gerar_capas.py, cover1..3.png
+│   ├── A/   INSTALL.bat, install_app.py, assistente_privado.py, manual_escritorio.md, capturas/, README.md
+│   ├── B/   INSTALL.bat, install_app.py, gerar_faturas.py, extrair_faturas.py, faturas/, faturas.csv, verdade.json, capturas/, README.md
+│   ├── C/   INSTALL.bat, install_app.py, organizador.py, teste/, capturas/, README.md
+│   └── D/   gerar_capas.py, cover1_private_ai.png, cover2_images_to_csv.png, cover3_windows_tools.png
 ├── docker/
 │   └── portfolio.py          launcher used inside the container (a | b | c | d)
 ├── Dockerfile                Python 3.12 + Tkinter + Pillow + DejaVu fonts, non-root user
@@ -327,6 +343,10 @@ message instead of a traceback.
 [Run everything with Docker](#run-everything-with-docker).
 
 **Option B — native on Windows:**
+
+The simplest path is the guided setup in each demo folder (`INSTALL.bat`), which checks the
+items below and starts the app. If you prefer to install everything by hand, this is what the
+demos need:
 
 - **Windows 10 or 11.** The window style, fonts and file paths assume Windows.
 - **Python 3.12 or newer** from [python.org](https://www.python.org/downloads/) (the installer

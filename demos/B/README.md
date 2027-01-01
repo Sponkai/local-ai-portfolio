@@ -8,6 +8,8 @@ local Ollama model, and sends nothing to the cloud.
 
 | File | What it is |
 |---|---|
+| `INSTALL.bat` | Double-click this for the guided Windows setup: checks Python and Ollama, installs Pillow in a local `.venv`, downloads the model once and starts the extractor |
+| `install_app.py` | Helper used by `INSTALL.bat` (`--check` reports what is installed without changing anything) |
 | `extrair_faturas.py` | The extractor: reads the images listed in `verdade.json`, writes `faturas.csv` |
 | `gerar_faturas.py` | Regenerates the five synthetic invoices (PNG + PDF) and `verdade.json` |
 | `faturas/` | Five synthetic invoices as PNG (used by the extractor) and PDF (input samples only) |
@@ -15,6 +17,22 @@ local Ollama model, and sends nothing to the cloud.
 | `faturas.csv` | The CSV produced from the five demo invoices |
 | `capturas/` | `demo_b_tabela_csv.png`, a summary card rendered from `faturas.csv` (not a screenshot) |
 | `README.md` | This tutorial |
+
+## Easy setup (Windows)
+
+1. Double-click `INSTALL.bat` in this folder.
+2. Follow the messages in the black window. If Ollama is missing it opens ollama.com and
+   waits for you; if Python is missing or older than 3.12 it opens python.org and asks you to
+   run `INSTALL.bat` again afterwards.
+3. It creates a private `.venv` folder here and installs Pillow into it (one-time download
+   from PyPI), starts Ollama if needed, downloads the vision model once (several GB) and
+   starts the extractor.
+
+The setup needs no administrator rights, changes no Windows settings and asks for no
+passwords. Everything it adds stays in this folder (delete `.venv` to remove Pillow), except
+the AI model, which Ollama stores in its own models folder (`%USERPROFILE%\.ollama`). To run
+the extractor again later, double-click `INSTALL.bat` again. The manual steps below do the
+same thing by hand.
 
 ## Before you start
 
@@ -42,7 +60,7 @@ The container writes `faturas.csv` and `.tmp/raw/` into the repository's `demos/
 
 ## Quick start
 
-From this folder:
+The easiest way on Windows is `INSTALL.bat` (see above). By hand, from this folder:
 
 ```powershell
 pip install pillow

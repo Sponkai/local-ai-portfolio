@@ -11,7 +11,7 @@ Usage:
 
 Output (written next to this script):
     cover1_private_ai.png     — private AI assistant cover
-    cover2_pdf_to_excel.png   — PDF invoices -> Excel/CSV cover
+    cover2_images_to_csv.png  — invoice images -> clean CSV cover
     cover3_windows_tools.png  — Windows tools cover (uses the Demo C screenshot)
 """
 from __future__ import annotations
@@ -437,7 +437,7 @@ def capa1() -> Path:
 
 
 # ---------------------------------------------------------------------------
-# Capa 2 — PDF invoices -> Clean Excel
+# Capa 2 — Invoice images -> Clean CSV
 # ---------------------------------------------------------------------------
 def draw_invoice(d: ImageDraw.ImageDraw, gs: ImageDraw.ImageDraw, x: float, y: float, w: float, h: float) -> None:
     """Draw the stylised paper invoice on the left side of the cover."""
@@ -446,10 +446,10 @@ def draw_invoice(d: ImageDraw.ImageDraw, gs: ImageDraw.ImageDraw, x: float, y: f
     d.rounded_rectangle(B(x, y, w, h), radius=P(12), fill=(247, 244, 236))
     ink = (11, 34, 57)
     d.text((P(x + 22), P(y + 20)), "INVOICE", font=UI(23, True), fill=ink, anchor="la")
-    # PDF tag
+    # image tag (the demo reads clean invoice images)
     px, py, pw, ph = x + w - 68, y + 21, 46, 24
     d.rounded_rectangle(B(px, py, pw, ph), radius=P(6), fill=ACCENT)
-    d.text((P(px + pw / 2), P(py + ph / 2 - 1)), "PDF", font=MONO(12, True), fill=DARKTXT, anchor="mm")
+    d.text((P(px + pw / 2), P(py + ph / 2 - 1)), "IMG", font=MONO(12, True), fill=DARKTXT, anchor="mm")
     d.rectangle(B(x + 22, y + 60, w - 44, 3), fill=(0, 168, 200))
     # supplier header
     d.rounded_rectangle(B(x + 22, y + 80, 128, 10), radius=P(5), fill=(36, 62, 88))
@@ -537,7 +537,7 @@ def draw_sheet(d: ImageDraw.ImageDraw, gs: ImageDraw.ImageDraw, x: float, y: flo
 
 
 def capa2() -> Path:
-    """Draw the PDF invoices -> clean Excel cover."""
+    """Draw the invoice images -> clean CSV cover."""
     img = base_bg()
     gb, gs = new_glow(), new_glow()
     db = ImageDraw.Draw(gb)
@@ -550,9 +550,9 @@ def capa2() -> Path:
     globals()["_CUR"] = d
 
     # eyebrow line and two-colour title
-    tracked(640, 74, "INVOICES  ·  RECEIPTS  ·  PDFS  ->  EXCEL OR CSV", MONO(13, True), ACCENT2, tracking=1.6, anchor="m")
+    tracked(640, 74, "INVOICES  ·  RECEIPTS  ·  IMAGES  ->  CLEAN CSV", MONO(13, True), ACCENT2, tracking=1.6, anchor="m")
     f_title = DISPLAY(82)
-    parts = [("PDF INVOICES", TEXT), ("CLEAN EXCEL", ACCENT)]
+    parts = [("INVOICE IMAGES", TEXT), ("CLEAN CSV", ACCENT)]
     sep = 78
     w1 = tl(f_title, parts[0][0])
     w2 = tl(f_title, parts[1][0])
@@ -606,9 +606,9 @@ def capa2() -> Path:
             d.ellipse([P(cx + gap_sep / 2 - 3), P(py + ph / 2 - 3), P(cx + gap_sep / 2 + 3), P(py + ph / 2 + 3)], fill=ACCENT2)
             cx += gap_sep
 
-    footer(img, "DEMO  ·  5 SYNTHETIC INVOICES  ·  40/40 FIELDS VERIFIED", "EXCEL  ·  CSV  ·  UTF-8")
+    footer(img, "DEMO  ·  5 SYNTHETIC INVOICES  ·  40/40 FIELDS VERIFIED", "CSV  ·  UTF-8  ·  OPENS IN EXCEL")
     img = ImageChops.add(img, gs2.filter(ImageFilter.GaussianBlur(P(4))))
-    return finish(img, "cover2_pdf_to_excel.png")
+    return finish(img, "cover2_images_to_csv.png")
 
 
 # ---------------------------------------------------------------------------
